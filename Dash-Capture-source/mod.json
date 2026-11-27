@@ -1,0 +1,131 @@
+{
+  "geode": "6.0.0",
+  "gd": { "win": "2.2091" },
+  "id": "dashcapture.recorder",
+  "name": "Dash Capture",
+  "version": "v1.0.0",
+  "developer": "marb1e_",
+  "description": "Record Geometry Dash with separate audio tracks, camera and heart rate overlays.",
+  "settings": {
+    "toggle": {
+      "type": "keybind",
+      "name": "Start / stop recording",
+      "category": "universal",
+      "default": ["F9"]
+    },
+    "panel": {
+      "type": "keybind",
+      "name": "Open Dash Capture",
+      "category": "universal",
+      "default": ["F10"]
+    },
+    "mark": {
+      "type": "keybind",
+      "name": "Mark a highlight while recording",
+      "category": "universal",
+      "default": ["F8"]
+    },
+    "action": {
+      "type": "button",
+      "name": "Recording",
+      "buttons": {
+        "panel": "Open Dash Capture"
+      }
+    },
+    "quality": {
+      "type": "string",
+      "name": "Recording preset",
+      "default": "1080p60",
+      "one-of": [
+        "360p24", "360p30", "360p48", "360p60", "360p90", "360p120",
+        "480p24", "480p30", "480p48", "480p60", "480p90", "480p120",
+        "540p24", "540p30", "540p48", "540p60", "540p90", "540p120",
+        "720p24", "720p30", "720p48", "720p60", "720p90", "720p120",
+        "900p24", "900p30", "900p48", "900p60", "900p90", "900p120",
+        "1080p24", "1080p30", "1080p48", "1080p60", "1080p90", "1080p120",
+        "1440p24", "1440p30", "1440p48", "1440p60", "1440p90", "1440p120",
+        "2160p24", "2160p30", "2160p48", "2160p60", "2160p90", "2160p120"
+      ]
+    },
+    "codec": {
+      "type": "string",
+      "name": "Video codec",
+      "default": "H.264",
+      "one-of": ["H.264", "HEVC", "AV1"]
+    },
+    "encoder": {
+      "type": "string",
+      "name": "Video encoder",
+      "default": "Auto",
+      "one-of": ["Auto", "NVIDIA NVENC", "Intel Quick Sync", "AMD AMF", "CPU"]
+    },
+    "video-mbps": {
+      "type": "string",
+      "name": "Target video bitrate (Mbps)",
+      "default": "Auto",
+      "one-of": ["Auto", "3", "6", "10", "16", "24", "32", "48", "64", "96"]
+    },
+    "capture-cursor": {
+      "type": "bool",
+      "name": "Show mouse cursor in recording",
+      "description": "Show the pointer over the game window outside levels.",
+      "default": true
+    },
+    "audio-kbps": {
+      "type": "string",
+      "name": "Audio bitrate per track (kbps)",
+      "default": "160",
+      "one-of": ["96", "160", "256", "320"]
+    },
+    "microphone": {
+      "type": "bool",
+      "name": "Record microphone",
+      "description": "Saves the input selected in Dash Capture's Mic settings as a separate audio track.",
+      "default": true
+    },
+    "mic-volume": {
+      "type": "int",
+      "name": "Microphone volume (%)",
+      "description": "Sets the microphone gain for recording and live microphone tests.",
+      "default": 100,
+      "min": 0,
+      "max": 200
+    },
+    "mix-copy": {
+      "type": "bool",
+      "name": "Export mixed audio copy",
+      "description": "Also save a shareable MP4 with game and microphone combined.",
+      "default": false
+    },
+    "compression": {
+      "type": "string",
+      "name": "Auto bitrate quality",
+      "default": "Balanced",
+      "one-of": ["Balanced", "Smaller files", "More detail"]
+    },
+    "keyframe-seconds": {
+      "type": "string",
+      "name": "Keyframe interval (seconds)",
+      "default": "Auto",
+      "one-of": ["Auto", "1", "2", "4"]
+    },
+    "start-delay": {
+      "type": "string",
+      "name": "Recording countdown (seconds)",
+      "default": "Off",
+      "one-of": ["Off", "3", "5", "10"]
+    },
+    "record-limit": {
+      "type": "string",
+      "name": "Auto-stop after (minutes)",
+      "default": "Off",
+      "one-of": ["Off", "1", "5", "15", "30", "60"]
+    },
+    "highlight-markers": {
+      "type": "bool",
+      "name": "Save highlight marker subtitles",
+      "description": "Press the highlight key during recording to mark a moment. Markers are saved as an SRT next to the recording.",
+      "default": false
+    }
+  }
+}
